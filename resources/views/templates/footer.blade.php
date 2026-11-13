@@ -1,4 +1,4 @@
-  <!--begin::Footer-->
+<!--begin::Footer-->
       <footer class="app-footer">
         <!--begin::To the end-->
         <div class="float-end d-none d-sm-inline">Anything you want</div>
@@ -14,6 +14,7 @@
       <!--end::Footer-->
     </div>
     <!--end::App Wrapper-->
+    @yield('modal')
     <!--begin::Script-->
     <!--begin::Third Party Plugin(OverlayScrollbars)-->
     <script
@@ -31,7 +32,7 @@
       crossorigin="anonymous"
     ></script>
     <!--end::Required Plugin(Bootstrap 5)--><!--begin::Required Plugin(AdminLTE)-->
-    <script src="./js/adminlte.js"></script>
+    <script src="{{ asset('assets/js/adminlte.js') }} "></script>
     <!--end::Required Plugin(AdminLTE)-->
     <!--begin::OverlayScrollbars Configure-->
     <script>
@@ -61,6 +62,7 @@
           });
         }
       });
+      
     </script>
     <!--end::OverlayScrollbars Configure-->
 
@@ -69,7 +71,7 @@
      module (since 4.1) — no page script needed. Only the no-flash snippet
      in <head> stays inline, because it must run before first paint. -->
     <!--end::Color Mode Toggle-->
-
+      @stack('script')
     <!--end::Script-->
   </body>
   <!--end::Body-->
