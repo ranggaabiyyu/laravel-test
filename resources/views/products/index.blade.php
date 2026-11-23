@@ -1,146 +1,161 @@
 @extends('templates.layout')
 
 @push('style')
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tabulator-tables@6.6.1/dist/css/tabulator_bootstrap5.min.css" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tabulator-tables@6.6.1/dist/css/tabulator_bootstrap5.min.css"
+          crossorigin="anonymous" />
 @endpush
 
 @section('content')
-<!--begin::App Content Header-->
-<div class="app-content-header">
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-sm-6">
-                <h1 class="mb-0 fs-3">Starter Page</h1>
-            </div>
-            <div class="col-sm-6">
-                <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb float-sm-end">
-                        <li class="breadcrumb-item"><a href="#">Home</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Starter Page</li>
-                    </ol>
-                </nav>
-            </div>
-        </div>
-    </div>
-</div>
-<!--end::App Content Header-->
-
-<!--begin::App Content-->
-<div class="app-content">
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-12">
-                <div class="card">
-                    <div class="card-header">
-                        <h3 class="card-title">Products List</h3>
-                    </div>
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between flex-wrap gap-2 mb-3">
-                            <div class="d-flex gap-2">
-                                <button id="export-csv" type="button" class="btn btn-sm btn-outline-secondary">
-                                    <i class="bi bi-filetype-csv me-1" aria-hidden="true"></i> Export CSV
-                                </button>
-                                <button id="export-json" type="button" class="btn btn-sm btn-outline-secondary">
-                                    <i class="bi bi-filetype-json me-1" aria-hidden="true"></i> Export JSON
-                                </button>
-                                <button id="print-table" type="button" class="btn btn-sm btn-outline-secondary">
-                                    <i class="bi bi-printer me-1" aria-hidden="true"></i> Print
-                                </button>
-                            </div>
-                            <input id="table-filter" type="search" class="form-control form-control-sm w-auto" placeholder="Filter rows..." />
-                        </div>
-                        <div id="users-table" aria-label="Users"></div>
-                        <div id="table-pagination" class="d-flex flex-wrap gap-2 justify-content-end mt-2"></div>
-                    </div>
-                    <div class="card-footer">The footer of the card</div>
+    <div class="app-content-header">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h1 class="mb-0 fs-3">Products</h1>
+                </div>
+                <div class="col-sm-6">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb float-sm-end">
+                            <li class="breadcrumb-item"><a href="#">Home</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Products</li>
+                        </ol>
+                    </nav>
                 </div>
             </div>
         </div>
     </div>
-</div>
-<!--end::App Content-->
+
+    <div class="app-content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#createProductModal">
+                                <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
+                                PRODUCT
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            @if (session('success'))
+                                <div class="alert alert-success" role="alert">{{ session('success') }}</div>
+                            @endif
+                            <div class="d-flex gap-2 mb-3">
+                                <button id="export-csv" type="button" class="btn btn-sm btn-outline-secondary">
+                                    <i class="bi bi-filetype-csv me-1" aria-hidden="true"></i>
+                                    Export CSV
+                                </button>
+                                <button id="export-json" type="button" class="btn btn-sm btn-outline-secondary">
+                                    <i class="bi bi-filetype-json me-1" aria-hidden="true"></i>
+                                    Export JSON
+                                </button>
+                                <button id="print-table" type="button" class="btn btn-sm btn-outline-secondary">
+                                    <i class="bi bi-printer me-1" aria-hidden="true"></i>
+                                    Print
+                                </button>
+                            </div>
+                            <div id="product-table" aria-label="Products"></div>
+                            <div id="table-pagination" class="d-flex flex-wrap gap-2 justify-content-end mt-2"></div>
+                        </div>
+                        <div class="card-footer">The footer of the card</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <form id="delete-product-form" method="POST" style="display: none;">
+    @csrf
+    @method('DELETE')
+</form>
 @endsection
 
-@push('script')
-<script src="https://cdn.jsdelivr.net/npm/tabulator-tables@6.6.1/dist/js/tabulator.min.js" crossorigin="anonymous"></script>
-<script>
-    const statusBadge = (cell) => {
-        const value = cell.getValue();
-        const map = { Active: 'success', Invited: 'info', Suspended: 'secondary' };
-        const color = map[value] || 'secondary';
-        return `<span class="badge text-bg-${color}">${value}</span>`;
-    };
-
-    document.addEventListener('DOMContentLoaded', () => {
-        const data = [
-            { id: 1, name: 'Olivia Bennett', email: 'olivia@example.com', role: 'Admin', status: 'Active', joined: '2024-03-12' },
-            { id: 2, name: 'Liam Carter', email: 'liam@example.com', role: 'Editor', status: 'Active', joined: '2024-04-08' },
-            { id: 3, name: 'Emma Dawson', email: 'emma@example.com', role: 'Viewer', status: 'Invited', joined: '2024-06-21' },
-            { id: 4, name: 'Noah Evans', email: 'noah@example.com', role: 'Editor', status: 'Suspended', joined: '2024-07-15' },
-            { id: 5, name: 'Ava Foster', email: 'ava@example.com', role: 'Admin', status: 'Active', joined: '2024-08-30' },
-            { id: 6, name: 'Ethan Grant', email: 'ethan@example.com', role: 'Viewer', status: 'Active', joined: '2024-09-14' },
-            { id: 7, name: 'Sophia Hayes', email: 'sophia@example.com', role: 'Editor', status: 'Active', joined: '2024-10-02' },
-            { id: 8, name: 'Mason Ingram', email: 'mason@example.com', role: 'Viewer', status: 'Invited', joined: '2024-11-19' },
-            { id: 9, name: 'Isabella Jones', email: 'isabella@example.com', role: 'Admin', status: 'Active', joined: '2025-01-05' },
-            { id: 10, name: 'Lucas Klein', email: 'lucas@example.com', role: 'Viewer', status: 'Suspended', joined: '2025-02-18' },
-            { id: 11, name: 'Mia Lopez', email: 'mia@example.com', role: 'Editor', status: 'Active', joined: '2025-03-22' },
-            { id: 12, name: 'Logan Moore', email: 'logan@example.com', role: 'Viewer', status: 'Active', joined: '2025-04-09' },
-            { id: 13, name: 'Charlotte Nelson', email: 'charlotte@example.com', role: 'Admin', status: 'Active', joined: '2025-04-27' },
-            { id: 14, name: 'Henry Owens', email: 'henry@example.com', role: 'Editor', status: 'Invited', joined: '2025-05-11' },
-            { id: 15, name: 'Amelia Price', email: 'amelia@example.com', role: 'Viewer', status: 'Active', joined: '2025-05-17' },
-        ];
-
-        const table = new Tabulator('#users-table', {
-            data: data,
-            layout: 'fitColumns',
-            pagination: true,
-            paginationElement: document.getElementById('table-pagination'),
-            paginationSize: 10,
-            paginationSizeSelector: [10, 25, 50, 100],
-            movableColumns: true,
-            columns: [
-                { title: '#', field: 'id', width: 60, headerSort: true },
-                { title: 'Name', field: 'name', headerFilter: 'input' },
-                { title: 'Email', field: 'email', headerFilter: 'input' },
-                { title: 'Role', field: 'role', width: 120 },
-                { title: 'Status', field: 'status', formatter: statusBadge, width: 130, hozAlign: 'center' },
-                { title: 'Joined', field: 'joined', sorter: 'date', width: 130 },
-            ],
-        });
-
-        table.on('tableBuilt', () => {
-            const grid = document.getElementById('users-table');
-            grid.removeAttribute('aria-owns');
-            grid.querySelector('.tabulator-tableholder').setAttribute('role', 'rowgroup');
-            grid.querySelector('.tabulator-table').setAttribute('role', 'presentation');
-        });
-
-        table.on('renderComplete', () => {
-            document.querySelectorAll('#table-pagination button').forEach((button) => {
-                button.classList.add('btn', 'btn-sm', 'btn-outline-secondary');
-            });
-        });
-
-        document.getElementById('table-filter').addEventListener('input', (e) => {
-            const value = e.target.value;
-            if (value) {
-                table.setFilter([
-                    [
-                        { field: 'name', type: 'like', value: value },
-                        { field: 'email', type: 'like', value: value },
-                    ],
-                ]);
-            } else {
-                table.clearFilter();
-            }
-        });
-
-        document.getElementById('export-csv').addEventListener('click', () => table.download('csv', 'users.csv'));
-        document.getElementById('export-json').addEventListener('click', () => table.download('json', 'users.json'));
-        document.getElementById('print-table').addEventListener('click', () => table.print(false, true));
-    });
-</script>
-@endpush
 @section('modal')
     @include('products.modal')
 @endsection
+
+@push('script')
+    <script src="https://cdn.jsdelivr.net/npm/tabulator-tables@6.6.1/dist/js/tabulator.min.js"
+            crossorigin="anonymous"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const table = new Tabulator('#product-table', {
+                ajaxURL: "{{ route('products.api') }}",
+                layout: 'fitColumns',
+                filterMode: 'local',
+                pagination: 'local',
+                paginationElement: document.getElementById('table-pagination'),
+                paginationSize: 10,
+                paginationSizeSelector: [10, 25, 50, 100],
+                movableColumns: true,
+                columns: [
+                    {
+                        title: 'ID',
+                        field: 'id',
+                        width: 80,
+                        headerSort: true,
+                    },
+                    {
+                        title: 'Product Name',
+                        field: 'name',
+                    },
+                    {
+                        title: 'Price',
+                        field: 'price',
+                    },
+                    {
+                        title: 'Stock',
+                        field: 'stock',
+                        width: 120,
+                    },
+                    {
+                        title: 'Aksi',
+                        field: 'id',
+                        formatter: function (cell) {
+                            const id = cell.getValue();
+                            const editUrl = "{{ url('products') }}/" + id + "/edit";
+
+                            return `<a href="${editUrl}" class="btn btn-success">Edit</a>
+                                <button onclick="deleteProduct(${id})" class="btn btn-danger">Hapus</button>`;
+                        },
+                        headerSort: false,
+                        width: 200,
+                        hozAlign: 'center',
+                    },
+                ],
+            });
+
+            table.on('renderComplete', () => {
+                document.querySelectorAll('#table-pagination button').forEach((button) => {
+                    button.classList.add('btn', 'btn-sm', 'btn-outline-secondary');
+                });
+            });
+
+            document.getElementById('export-csv').addEventListener('click', () => {
+                table.download('csv', 'products.csv');
+            });
+            document.getElementById('export-json').addEventListener('click', () => {
+                table.download('json', 'products.json');
+            });
+            document.getElementById('print-table').addEventListener('click', () => {
+                table.print(false, true);
+            });
+        });
+    </script>
+
+    @if ($errors->any())
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                bootstrap.Modal.getOrCreateInstance(document.getElementById('createProductModal')).show();
+            });
+        </script>
+    @endif
+    <script>
+    function deleteProduct(id) {
+        if (confirm('Yakin ingin menghapus produk ini?')) {
+            const form = document.getElementById('delete-product-form');
+            form.action = "{{ url('products') }}/" + id;
+            form.submit();
+        }
+    }
+</script>
+@endpush

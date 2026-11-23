@@ -60,7 +60,7 @@
                   alt="Alexander Pierce"
                 />
                 <span class="d-none d-xl-inline">Alexander Pierce</span>
-</a>
+              </a>
               <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
                 <!--begin::User Image-->
                 <li class="user-header text-bg-primary">
@@ -161,6 +161,7 @@
                     Dashboard
                   </p>
                 </a>
+              </li>
               <li class="nav-item">
                 <a href="#" class="nav-link">
                   <i class="nav-icon bi bi-database"></i>
@@ -183,7 +184,7 @@
                     </a>
                   </li>
                   <li class="nav-item">
-                    <a href="{{ url ('products')}}" class="nav-link">
+                    <a href="{{ url('products') }}" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Product</p>
                     </a>

@@ -109,11 +109,12 @@
   <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
     <!--begin::App Wrapper-->
     <div class="app-wrapper">
-        @include('templates.nav')
+      @include('templates.nav')
+
       <!--begin::App Main-->
-     
       <main class="app-main">
         @yield('content')
       </main>
-      <!--end::App Main--> 
+      <!--end::App Main-->
+
       @include('templates.footer')
