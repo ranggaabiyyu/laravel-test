@@ -22,7 +22,8 @@
           <form
             class="navbar-search d-none d-xl-block ms-3"
             role="search"
-            action="./pages/search-results.html"
+            method="GET"
+            action="{{ route('products.index') }}"
           >
             <label for="navbar-search-input" class="visually-hidden">Search</label>
             <div class="navbar-search-field">
@@ -30,6 +31,7 @@
                 type="search"
                 id="navbar-search-input"
                 name="q"
+                value="{{ request('q') }}"
                 class="form-control"
                 placeholder="Search…"
                 autocomplete="off"
@@ -45,7 +47,7 @@
           <ul class="navbar-nav ms-auto">
             <!--begin::Search (small screens: the field above is hidden, so link to the search page)-->
             <li class="nav-item d-xl-none">
-              <a class="nav-link" href="./pages/search-results.html" aria-label="Search">
+              <a class="nav-link" href="{{ route('products.index') }}" aria-label="Search">
                 <i class="bi bi-search" aria-hidden="true"></i>
               </a>
             </li>

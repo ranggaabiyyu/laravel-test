@@ -79,7 +79,7 @@
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const table = new Tabulator('#product-table', {
-                ajaxURL: "{{ route('products.api') }}",
+                ajaxURL: "{{ route('products.api', ['q' => request('q')]) }}",
                 layout: 'fitColumns',
                 filterMode: 'local',
                 pagination: 'local',
