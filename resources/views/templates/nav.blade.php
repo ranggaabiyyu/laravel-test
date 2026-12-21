@@ -114,7 +114,7 @@
         <!--begin::Sidebar Brand-->
         <div class="sidebar-brand">
           <!--begin::Brand Link-->
-          <a href="./index.html" class="brand-link">
+          <a href="{{ url('/') }}" class="brand-link">
             <!--begin::Brand Image-->
             <img
               src="{{ asset('assets/img/AdminLTELogo.png') }}"
@@ -174,13 +174,13 @@
                 </a>
                 <ul class="nav nav-treeview">
                   <li class="nav-item">
-                    <a href="./widgets/small-box.html" class="nav-link">
+                    <a href="{{ route('members.index') }}" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Member</p>
                     </a>
                   </li>
                   <li class="nav-item">
-                    <a href="./widgets/info-box.html" class="nav-link">
+                    <a href="{{ route('categories.index') }}" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Categoris</p>
                     </a>
@@ -192,7 +192,7 @@
                     </a>
                   </li>
                   <li class="nav-item">
-                    <a href="./widgets/social.html" class="nav-link">
+                    <a href="{{ route('users.index') }}" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Users</p>
                     </a>
@@ -209,13 +209,13 @@
                 </a>
                 <ul class="nav nav-treeview">
                   <li class="nav-item">
-                    <a href="./layout/unfixed-sidebar.html" class="nav-link">
+                    <a href="{{ route('orders.index') }}" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Oder</p>
                     </a>
                   </li>
                   <li class="nav-item">
-                    <a href="./layout/fixed-sidebar.html" class="nav-link">
+                    <a href="{{ route('transactions.history') }}" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>History</p>
                     </a>
@@ -232,19 +232,19 @@
                 </a>
                 <ul class="nav nav-treeview">
                   <li class="nav-item">
-                    <a href="./UI/general.html" class="nav-link">
+                    <a href="{{ route('reports.transactions') }}" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Transactions</p>
                     </a>
                   </li>
                   <li class="nav-item">
-                    <a href="./UI/icons.html" class="nav-link">
+                    <a href="{{ route('reports.products') }}" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Products</p>
                     </a>
                   </li>
                   <li class="nav-item">
-                    <a href="./UI/timeline.html" class="nav-link">
+                    <a href="{{ route('reports.members') }}" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Members</p>
                     </a>
@@ -257,7 +257,7 @@
             <!-- Docs CTA (bottom of sidebar) -->
             <div class="p-3 mt-3 border-top border-secondary border-opacity-25">
               <a
-                href="./docs/introduction.html"
+                href="{{ route('logout') }}"
                 class="btn btn-sm btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2"
               >
                 <i class="bi bi-power" aria-hidden="true"></i>

@@ -53,7 +53,7 @@
                                 <div class="mb-3">
                                     <label class="form-label">Current image</label>
                                     <div>
-                                        <img src="{{ str_starts_with($product->image, 'products/') ? asset('storage/' . $product->image) : asset(str_starts_with($product->image, 'assets/') ? $product->image : 'assets/images/product-placeholder.svg') }}"
+                                        <img src="{{ str_starts_with($product->image, 'products/') ? asset('storage/' . $product->image) : asset(str_starts_with($product->image, 'assets/') ? $product->image : 'assets/img/default-150x150.png') }}"
                                              alt="{{ $product->name }}"
                                              class="img-thumbnail" style="max-width: 180px; max-height: 180px;">
                                     </div>
